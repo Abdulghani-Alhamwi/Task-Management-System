@@ -198,6 +198,7 @@
             this.Controls.Add(this.lblDailyTasks);
             this.Controls.Add(this.trvTasks);
             this.Controls.Add(this.pnlResponsiveDesign);
+            this.DoubleBuffered = true;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimumSize = new System.Drawing.Size(910, 604);
             this.Name = "frmDailyToDoTasks";

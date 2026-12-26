@@ -33,7 +33,7 @@ namespace To_Do_List_Project
         private MMDevice device;
         private void btnBack_Click(object sender, EventArgs e)
         {
-            Form frmMainScreen = new frmMain(frmProgramLife,CurrentUser);
+            Form frmMainScreen = new frmMainScreen(frmProgramLife,CurrentUser);
             frmMainScreen.Show();
             CloseProgram = false;
             this.Close();

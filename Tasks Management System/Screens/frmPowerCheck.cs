@@ -1,11 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
 using System.Media;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -15,47 +9,41 @@ namespace To_Do_List_Project.Screens
     {
         Form frmProgramLifeControl , frmMainForm;
         bool CloseProgram = true;
-        public frmPowerCheck(Form frmProgramLife,frmMain frmMain)
+        public frmPowerCheck(Form frmProgramLife,frmMainScreen frmMain)
         {
             InitializeComponent();
             frmProgramLifeControl = frmProgramLife;
             frmMainForm = frmMain;  
         }
 
-        bool allowcheck = true;
+        bool IsCheckActive;
         SoundPlayer player = new SoundPlayer(@"C:\Windows\Media\Alarm01.wav");
 
-        async Task CheckAsync()
+        void _CheckPowerLine()
         {
-            while (allowcheck)
+            bool pluggedIn = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Online;
+
+            if (!pluggedIn)
             {
-                bool pluggedIn = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Online;
-
-                while (!pluggedIn && allowcheck)
-                {
-                    // play sound without blocking
-                    player.Play();
-
-                    // wait before checking again
-                    await Task.Delay(6000);
-
-                    pluggedIn = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Online;
-                }
-
-                // small delay to avoid CPU overuse
-                await Task.Delay(1000);
+                player.PlayLooping();
             }
         }
 
-        private async void btnStartCheck_Click(object sender, EventArgs e)
+        private void btnStartCheck_Click(object sender, EventArgs e)
         {
-            allowcheck = true;
-            await CheckAsync();
+            if (IsCheckActive)
+                return;
+
+            IsCheckActive = true;
+            _CheckPowerLine();
         }
 
         private void btnStopCheck_Click(object sender, EventArgs e)
         {
-            allowcheck = false;
+            if (!IsCheckActive)
+                return;
+
+            IsCheckActive = false;
             player.Stop();
         }
 
@@ -68,7 +56,7 @@ namespace To_Do_List_Project.Screens
         private void btnBack_Click(object sender, EventArgs e)
         {
             CloseProgram = false;
-            allowcheck = false;
+            IsCheckActive = false;
             this.Close();
             frmMainForm.Show();
         }

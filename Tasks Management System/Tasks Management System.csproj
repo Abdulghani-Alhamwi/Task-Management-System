@@ -8,26 +8,28 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>To_Do_List_Project</RootNamespace>
     <AssemblyName>Task Management System</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
     <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkProfile />
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
-    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateEnabled>true</UpdateEnabled>
     <UpdateMode>Foreground</UpdateMode>
     <UpdateInterval>7</UpdateInterval>
     <UpdateIntervalUnits>Days</UpdateIntervalUnits>
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>false</MapFileExtensions>
+    <UpdateUrl>https://abdulghani-alhamwi.github.io/Task-Managament-System-Updates/</UpdateUrl>
     <ProductName>Task Management System</ProductName>
     <PublisherName>Abdulghani</PublisherName>
     <OpenBrowserOnPublish>false</OpenBrowserOnPublish>
     <DisallowUrlActivation>true</DisallowUrlActivation>
-    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationRevision>5</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -107,17 +109,11 @@
     <Compile Include="Screens\frmEditTask.Designer.cs">
       <DependentUpon>frmEditTask.cs</DependentUpon>
     </Compile>
-    <Compile Include="Screens\frmHiddenProgramLifeCycle.cs">
+    <Compile Include="Screens\frmProgramLifeCycleManager.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Screens\frmHiddenProgramLifeCycle.Designer.cs">
-      <DependentUpon>frmHiddenProgramLifeCycle.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Screens\frmLoading.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Screens\frmLoading.Designer.cs">
-      <DependentUpon>frmLoading.cs</DependentUpon>
+    <Compile Include="Screens\frmProgramLifeCycleManager.Designer.cs">
+      <DependentUpon>frmProgramLifeCycleManager.cs</DependentUpon>
     </Compile>
     <Compile Include="Screens\frmLoginPage.cs">
       <SubType>Form</SubType>
@@ -125,11 +121,11 @@
     <Compile Include="Screens\frmLoginPage.Designer.cs">
       <DependentUpon>frmLoginPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="Screens\frmMain.cs">
+    <Compile Include="Screens\frmMainScreen.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Screens\frmMain.Designer.cs">
-      <DependentUpon>frmMain.cs</DependentUpon>
+    <Compile Include="Screens\frmMainScreen.Designer.cs">
+      <DependentUpon>frmMainScreen.cs</DependentUpon>
     </Compile>
     <Compile Include="Screens\frmNewTaskInfo.cs">
       <SubType>Form</SubType>
@@ -163,17 +159,14 @@
     <EmbeddedResource Include="Screens\frmEditTask.resx">
       <DependentUpon>frmEditTask.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Screens\frmHiddenProgramLifeCycle.resx">
-      <DependentUpon>frmHiddenProgramLifeCycle.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Screens\frmLoading.resx">
-      <DependentUpon>frmLoading.cs</DependentUpon>
+    <EmbeddedResource Include="Screens\frmProgramLifeCycleManager.resx">
+      <DependentUpon>frmProgramLifeCycleManager.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Screens\frmLoginPage.resx">
       <DependentUpon>frmLoginPage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Screens\frmMain.resx">
-      <DependentUpon>frmMain.cs</DependentUpon>
+    <EmbeddedResource Include="Screens\frmMainScreen.resx">
+      <DependentUpon>frmMainScreen.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Screens\frmNewTaskInfo.resx">
       <DependentUpon>frmNewTaskInfo.cs</DependentUpon>
@@ -195,6 +188,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">

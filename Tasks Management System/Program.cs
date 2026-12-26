@@ -24,7 +24,7 @@ namespace To_Do_List_Project
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmHiddenProgramLifeCycle());
+            Application.Run(new frmProgramLifeCycleManager());
         }
     }
 }

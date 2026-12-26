@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Core;
 using To_Do_List_Project.Screens;
@@ -11,12 +13,12 @@ namespace To_Do_List_Project
     public partial class frmDailyToDoTasks : Form
     {
         Form frmProgramLife;
-        frmMain frmMainScreen;
+        frmMainScreen frmMainScreen;
 
         bool CloseProgram = true;
         clsUser.stUserInfo CurrentUser = new clsUser.stUserInfo();
 
-        public frmDailyToDoTasks(frmMain frmMain, Form frmFirst, clsUser.stUserInfo CurrentUser)
+        public frmDailyToDoTasks(frmMainScreen frmMain, Form frmFirst, clsUser.stUserInfo CurrentUser)
         {
             InitializeComponent();
             frmProgramLife = frmFirst;
@@ -115,7 +117,7 @@ namespace To_Do_List_Project
         private void frmDailyToDoTasks_Load(object sender, EventArgs e)
         {
             this.Opacity = 0.0;
-         
+
             _AddTasks();
             ExpandAllNodes();
             ChangeColors();
@@ -308,8 +310,6 @@ namespace To_Do_List_Project
         {
             timer1.Start();
             AddCheckedNodesToButtom();//we called it here because it is to ealy to call it in load because window form still running its own logic and won't execute it right
-            Form frmLoad = new frmLoading();
-            frmLoad.Show();
         }
 
         private void frmDailyToDoTasks_FormClosed(object sender, FormClosedEventArgs e)

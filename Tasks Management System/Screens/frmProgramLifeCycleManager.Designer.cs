@@ -1,6 +1,6 @@
 ﻿namespace To_Do_List_Project.Screens
 {
-    partial class frmHiddenProgramLifeCycle
+    partial class frmProgramLifeCycleManager
     {
         /// <summary>
         /// Required designer variable.

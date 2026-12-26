@@ -1,6 +1,6 @@
 ﻿namespace To_Do_List_Project
 {
-    partial class frmMain
+    partial class frmMainScreen
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMainScreen));
             this.btnViewDailyTasks = new System.Windows.Forms.Button();
             this.btnAddTimer = new System.Windows.Forms.Button();
             this.lblTitlwMainScreen = new System.Windows.Forms.Label();
@@ -38,6 +38,7 @@
             this.lblDeveloperName = new System.Windows.Forms.Label();
             this.pnlResponsiveDesign = new System.Windows.Forms.Panel();
             this.btnPowerCheck = new System.Windows.Forms.Button();
+            this.pbLoading = new System.Windows.Forms.ProgressBar();
             this.pnlResponsiveDesign.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -48,7 +49,7 @@
             this.btnViewDailyTasks.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnViewDailyTasks.Font = new System.Drawing.Font("Tahoma", 20F, System.Drawing.FontStyle.Bold);
             this.btnViewDailyTasks.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
-            this.btnViewDailyTasks.Location = new System.Drawing.Point(255, 156);
+            this.btnViewDailyTasks.Location = new System.Drawing.Point(257, 156);
             this.btnViewDailyTasks.Name = "btnViewDailyTasks";
             this.btnViewDailyTasks.Size = new System.Drawing.Size(294, 65);
             this.btnViewDailyTasks.TabIndex = 0;
@@ -63,7 +64,7 @@
             this.btnAddTimer.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAddTimer.Font = new System.Drawing.Font("Tahoma", 20F, System.Drawing.FontStyle.Bold);
             this.btnAddTimer.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
-            this.btnAddTimer.Location = new System.Drawing.Point(286, 361);
+            this.btnAddTimer.Location = new System.Drawing.Point(283, 361);
             this.btnAddTimer.Name = "btnAddTimer";
             this.btnAddTimer.Size = new System.Drawing.Size(232, 65);
             this.btnAddTimer.TabIndex = 1;
@@ -118,7 +119,7 @@
             this.linklabel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.linklabel.Font = new System.Drawing.Font("Tahoma", 21F);
             this.linklabel.LinkColor = System.Drawing.Color.White;
-            this.linklabel.Location = new System.Drawing.Point(201, 706);
+            this.linklabel.Location = new System.Drawing.Point(205, 706);
             this.linklabel.Name = "linklabel";
             this.linklabel.Size = new System.Drawing.Size(266, 34);
             this.linklabel.TabIndex = 10;
@@ -133,7 +134,7 @@
             this.lblDeveloperName.AutoSize = true;
             this.lblDeveloperName.Font = new System.Drawing.Font("Tahoma", 20F, System.Drawing.FontStyle.Bold);
             this.lblDeveloperName.ForeColor = System.Drawing.Color.White;
-            this.lblDeveloperName.Location = new System.Drawing.Point(38, 706);
+            this.lblDeveloperName.Location = new System.Drawing.Point(50, 706);
             this.lblDeveloperName.Name = "lblDeveloperName";
             this.lblDeveloperName.Size = new System.Drawing.Size(149, 33);
             this.lblDeveloperName.TabIndex = 11;
@@ -150,6 +151,7 @@
             this.pnlResponsiveDesign.Controls.Add(this.lblTitlwMainScreen);
             this.pnlResponsiveDesign.Controls.Add(this.btnAddTimer);
             this.pnlResponsiveDesign.Controls.Add(this.btnViewDailyTasks);
+            this.pnlResponsiveDesign.Controls.Add(this.pbLoading);
             this.pnlResponsiveDesign.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlResponsiveDesign.Location = new System.Drawing.Point(0, 0);
             this.pnlResponsiveDesign.Name = "pnlResponsiveDesign";
@@ -163,7 +165,7 @@
             this.btnPowerCheck.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPowerCheck.Font = new System.Drawing.Font("Tahoma", 20F, System.Drawing.FontStyle.Bold);
             this.btnPowerCheck.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
-            this.btnPowerCheck.Location = new System.Drawing.Point(50, 542);
+            this.btnPowerCheck.Location = new System.Drawing.Point(245, 542);
             this.btnPowerCheck.Name = "btnPowerCheck";
             this.btnPowerCheck.Size = new System.Drawing.Size(308, 65);
             this.btnPowerCheck.TabIndex = 3;
@@ -171,7 +173,18 @@
             this.btnPowerCheck.UseVisualStyleBackColor = false;
             this.btnPowerCheck.Click += new System.EventHandler(this.btnPowerCheck_Click);
             // 
-            // frmMain
+            // pbLoading
+            // 
+            this.pbLoading.Location = new System.Drawing.Point(241, 164);
+            this.pbLoading.MarqueeAnimationSpeed = 10000;
+            this.pbLoading.Name = "pbLoading";
+            this.pbLoading.Size = new System.Drawing.Size(327, 47);
+            this.pbLoading.Step = 100;
+            this.pbLoading.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+            this.pbLoading.TabIndex = 12;
+            this.pbLoading.Visible = false;
+            // 
+            // frmMainScreen
             // 
             this.AcceptButton = this.btnViewDailyTasks;
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -182,7 +195,7 @@
             this.Controls.Add(this.pnlResponsiveDesign);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimumSize = new System.Drawing.Size(799, 53);
-            this.Name = "frmMain";
+            this.Name = "frmMainScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Manage Your Tasks";
             this.MinimumSizeChanged += new System.EventHandler(this.frmMain_MinimumSizeChanged);
@@ -204,5 +217,6 @@
         private System.Windows.Forms.Label lblDeveloperName;
         private System.Windows.Forms.Panel pnlResponsiveDesign;
         private System.Windows.Forms.Button btnPowerCheck;
+        private System.Windows.Forms.ProgressBar pbLoading;
     }
 }

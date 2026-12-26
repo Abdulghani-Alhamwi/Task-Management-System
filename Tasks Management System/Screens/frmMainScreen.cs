@@ -13,14 +13,14 @@ using To_Do_List_Project.Screens;
 
 namespace To_Do_List_Project
 {
-    public partial class frmMain : Form
+    public partial class frmMainScreen : Form
     {
         Form frmProgramLife;
         internal bool CloseProgram = true;
 
         clsUser.stUserInfo CurrentUser = new clsUser.stUserInfo();
         //public frmMain(Form frmFirst, clsUser.stUserInfo CurrentUser = new clsUser.stUserInfo())
-        public frmMain(Form frmFirst, clsUser.stUserInfo CurrentUser)
+        public frmMainScreen(Form frmFirst, clsUser.stUserInfo CurrentUser)
         {
             InitializeComponent();
             frmProgramLife = frmFirst;
@@ -29,8 +29,25 @@ namespace To_Do_List_Project
         private void btnViewDailyTasks_Click(object sender, EventArgs e)
         {
             Form frmDailyTasks=new frmDailyToDoTasks(this , frmProgramLife,CurrentUser);
-            this.Hide();
+            Timer tm = new Timer();
+            tm.Interval = 1500;
+
+            pbLoading.MarqueeAnimationSpeed = 1;
+
+            btnViewDailyTasks.Visible = false;
+            pbLoading.Visible = true;
+
+            tm.Tick += (s,eventArgs) =>
+            {
+                tm.Stop();
+                this.Hide();
+                pbLoading.Visible = false;
+                btnViewDailyTasks.Visible = true;
+            };
+
             frmDailyTasks.Show();
+            tm.Start();
+
         }
 
       

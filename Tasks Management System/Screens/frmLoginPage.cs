@@ -35,7 +35,7 @@ namespace To_Do_List_Project.Screens
             clsUser.stUserInfo CurrentUser = new clsUser.stUserInfo();
             if(clsUser._CheckUserExists(txtUserName.Text,txtPassword.Text,_FileName,ref CurrentUser))
             {
-            Form frmMainScreen = new frmMain(frmProgramLife,CurrentUser);
+            Form frmMainScreen = new frmMainScreen(frmProgramLife,CurrentUser);
                 frmMainScreen.Show();
                 CloseProgram = false;
                 this.Close();

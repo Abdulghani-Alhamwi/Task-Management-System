@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace To_Do_List_Project.Screens
 {
-    public partial class frmHiddenProgramLifeCycle : Form
+    public partial class frmProgramLifeCycleManager : Form
     {
-        public frmHiddenProgramLifeCycle() => InitializeComponent();
+        public frmProgramLifeCycleManager() => InitializeComponent();
 
         private void frmHiddenMainForm_Load(object sender, EventArgs e)
         {
