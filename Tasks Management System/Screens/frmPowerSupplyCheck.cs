@@ -1,15 +1,15 @@
 ﻿using System;
 using System.Media;
-using System.Threading.Tasks;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace To_Do_List_Project.Screens
 {
-    public partial class frmPowerCheck : Form
+    public partial class frmPowerSupplyCheck : Form
     {
         Form frmProgramLifeControl , frmMainForm;
         bool CloseProgram = true;
-        public frmPowerCheck(Form frmProgramLife,frmMainScreen frmMain)
+        public frmPowerSupplyCheck(Form frmProgramLife,frmMainScreen frmMain)
         {
             InitializeComponent();
             frmProgramLifeControl = frmProgramLife;
@@ -17,16 +17,36 @@ namespace To_Do_List_Project.Screens
         }
 
         bool IsCheckActive;
-        SoundPlayer player = new SoundPlayer(@"C:\Windows\Media\Alarm01.wav");
 
         void _CheckPowerLine()
         {
-            bool pluggedIn = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Online;
-
-            if (!pluggedIn)
+            Thread th = new Thread(() =>
             {
-                player.PlayLooping();
-            }
+                bool pluggedIn = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Online;
+                bool IsPlayedAlready = false;
+                SoundPlayer player = new SoundPlayer(@"C:\Windows\Media\Alarm01.wav");
+
+                while (IsCheckActive)
+                {
+                    if (!IsPlayedAlready)
+                    {
+                        player.PlayLooping();
+                        IsPlayedAlready = true;
+                    }
+
+                    pluggedIn = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Online;
+
+                    if(pluggedIn)
+                    {
+                        player.Stop();
+                        IsPlayedAlready = false;
+                    }
+                }
+
+                player.Stop();
+            });
+
+            th.Start();
         }
 
         private void btnStartCheck_Click(object sender, EventArgs e)
@@ -44,7 +64,6 @@ namespace To_Do_List_Project.Screens
                 return;
 
             IsCheckActive = false;
-            player.Stop();
         }
 
         private void frmPowerCheck_FormClosed(object sender, FormClosedEventArgs e)

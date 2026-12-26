@@ -87,7 +87,7 @@ namespace To_Do_List_Project
 
         private void btnPowerCheck_Click(object sender, EventArgs e)
         {
-            Form frmPower = new frmPowerCheck(frmProgramLife,this);
+            Form frmPower = new frmPowerSupplyCheck(frmProgramLife,this);
             this.Hide();
             frmPower.Show();
         }

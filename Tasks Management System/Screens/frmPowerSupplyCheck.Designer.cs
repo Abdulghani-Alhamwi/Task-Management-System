@@ -1,6 +1,6 @@
 ﻿namespace To_Do_List_Project.Screens
 {
-    partial class frmPowerCheck
+    partial class frmPowerSupplyCheck
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPowerCheck));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPowerSupplyCheck));
             this.btnBack = new System.Windows.Forms.Button();
             this.btnStartCheck = new System.Windows.Forms.Button();
             this.btnStopCheck = new System.Windows.Forms.Button();
