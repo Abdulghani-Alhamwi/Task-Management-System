@@ -33,7 +33,7 @@
             this.btnAddTimer = new System.Windows.Forms.Button();
             this.lblTitlwMainScreen = new System.Windows.Forms.Label();
             this.lblAboveTimer = new System.Windows.Forms.Label();
-            this.btnLogOut = new System.Windows.Forms.Button();
+            this.btnExit = new System.Windows.Forms.Button();
             this.linklabel = new System.Windows.Forms.LinkLabel();
             this.lblDeveloperName = new System.Windows.Forms.Label();
             this.pnlResponsiveDesign = new System.Windows.Forms.Panel();
@@ -97,20 +97,20 @@
             this.lblAboveTimer.TabIndex = 8;
             this.lblAboveTimer.Text = "To Recharge Your Power  , set a rest time :";
             // 
-            // btnLogOut
+            // btnExit
             // 
-            this.btnLogOut.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLogOut.BackColor = System.Drawing.Color.Maroon;
-            this.btnLogOut.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogOut.Font = new System.Drawing.Font("Tahoma", 20F, System.Drawing.FontStyle.Bold);
-            this.btnLogOut.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
-            this.btnLogOut.Location = new System.Drawing.Point(581, 697);
-            this.btnLogOut.Name = "btnLogOut";
-            this.btnLogOut.Size = new System.Drawing.Size(168, 52);
-            this.btnLogOut.TabIndex = 4;
-            this.btnLogOut.Text = "Log Out";
-            this.btnLogOut.UseVisualStyleBackColor = false;
-            this.btnLogOut.Click += new System.EventHandler(this.btn_LogOut_Click);
+            this.btnExit.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnExit.BackColor = System.Drawing.Color.Maroon;
+            this.btnExit.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnExit.Font = new System.Drawing.Font("Tahoma", 20F, System.Drawing.FontStyle.Bold);
+            this.btnExit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
+            this.btnExit.Location = new System.Drawing.Point(581, 697);
+            this.btnExit.Name = "btnExit";
+            this.btnExit.Size = new System.Drawing.Size(168, 52);
+            this.btnExit.TabIndex = 4;
+            this.btnExit.Text = "Exit";
+            this.btnExit.UseVisualStyleBackColor = false;
+            this.btnExit.Click += new System.EventHandler(this.btn_LogOut_Click);
             // 
             // linklabel
             // 
@@ -146,7 +146,7 @@
             this.pnlResponsiveDesign.Controls.Add(this.btnPowerCheck);
             this.pnlResponsiveDesign.Controls.Add(this.lblDeveloperName);
             this.pnlResponsiveDesign.Controls.Add(this.linklabel);
-            this.pnlResponsiveDesign.Controls.Add(this.btnLogOut);
+            this.pnlResponsiveDesign.Controls.Add(this.btnExit);
             this.pnlResponsiveDesign.Controls.Add(this.lblAboveTimer);
             this.pnlResponsiveDesign.Controls.Add(this.lblTitlwMainScreen);
             this.pnlResponsiveDesign.Controls.Add(this.btnAddTimer);
@@ -175,6 +175,7 @@
             // 
             // pbLoading
             // 
+            this.pbLoading.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.pbLoading.Location = new System.Drawing.Point(241, 164);
             this.pbLoading.MarqueeAnimationSpeed = 10000;
             this.pbLoading.Name = "pbLoading";
@@ -193,7 +194,9 @@
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
             this.ClientSize = new System.Drawing.Size(787, 790);
             this.Controls.Add(this.pnlResponsiveDesign);
+            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(10)))), ((int)(((byte)(10)))));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.MaximizeBox = false;
             this.MinimumSize = new System.Drawing.Size(799, 53);
             this.Name = "frmMainScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -212,7 +215,7 @@
         private System.Windows.Forms.Button btnAddTimer;
         private System.Windows.Forms.Label lblTitlwMainScreen;
         private System.Windows.Forms.Label lblAboveTimer;
-        private System.Windows.Forms.Button btnLogOut;
+        private System.Windows.Forms.Button btnExit;
         private System.Windows.Forms.LinkLabel linklabel;
         private System.Windows.Forms.Label lblDeveloperName;
         private System.Windows.Forms.Panel pnlResponsiveDesign;

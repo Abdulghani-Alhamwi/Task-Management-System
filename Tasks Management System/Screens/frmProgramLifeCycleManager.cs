@@ -18,8 +18,9 @@ namespace To_Do_List_Project.Screens
         {
             this.ShowInTaskbar = false;
             this.Hide();
-            Form frmLogin=new frmLoginPage(this);
-            frmLogin.Show();
+            //Form frmLogin=new frmLoginPage(this);
+            frmMainScreen frm = new frmMainScreen(this);
+            frm.Show();
         }
     }
 }

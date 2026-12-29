@@ -1,12 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Diagnostics;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using Core;
 using To_Do_List_Project.Screens;
@@ -19,13 +13,20 @@ namespace To_Do_List_Project
         internal bool CloseProgram = true;
 
         clsUser.stUserInfo CurrentUser = new clsUser.stUserInfo();
-        //public frmMain(Form frmFirst, clsUser.stUserInfo CurrentUser = new clsUser.stUserInfo())
+
+        public frmMainScreen(Form frmFirst)
+        {
+            InitializeComponent();
+            frmProgramLife = frmFirst;
+        }
+
         public frmMainScreen(Form frmFirst, clsUser.stUserInfo CurrentUser)
         {
             InitializeComponent();
             frmProgramLife = frmFirst;
             this.CurrentUser = CurrentUser;
         }
+
         private void btnViewDailyTasks_Click(object sender, EventArgs e)
         {
             Form frmDailyTasks=new frmDailyToDoTasks(this , frmProgramLife,CurrentUser);
@@ -60,10 +61,8 @@ namespace To_Do_List_Project
 
         private void btn_LogOut_Click(object sender, EventArgs e)
         {
-            Form frmLogin = new frmLoginPage(frmProgramLife);
-            CloseProgram = false;
+            CloseProgram = true;
             this.Close();
-            frmLogin.Show();
         }
 
         private void linklabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

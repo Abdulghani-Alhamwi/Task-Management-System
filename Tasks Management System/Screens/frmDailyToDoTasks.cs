@@ -65,11 +65,16 @@ namespace To_Do_List_Project
             TreeNodesCounter++;
         }
 
-        private void btnAddTask_Click(object sender, EventArgs e)
+        private void _AddNewTask()
         {
             this.Hide();
-            Form frmNewTask = new frmNewTaskInfo(this,CurrentUser);
+            Form frmNewTask = new frmNewTaskInfo(this, CurrentUser);
             frmNewTask.Show();
+        }
+
+        private void btnAddTask_Click(object sender, EventArgs e)
+        {
+            _AddNewTask();
         }
 
         private void btnBack_Click(object sender, EventArgs e)
@@ -114,9 +119,33 @@ namespace To_Do_List_Project
         {
             trvTasks.ExpandAll();
         }
+
+        private void _SetContextMenuItemsEvents()
+        {
+            tsmiAddNewTask.Click += (s, eventArgs) => { _AddNewTask(); };
+            tsmiAddNewTask.MouseEnter += (s, eventArgs) => { tsmiAddNewTask.ForeColor = Color.FromArgb(10, 10, 10); };
+            tsmiAddNewTask.MouseLeave += (s, eventArgs) => { tsmiAddNewTask.ForeColor = Color.FromArgb(245, 245, 245); };
+
+            tsmiEditTask.Click += (s, eventArgs) => { _EditTask(); };
+            tsmiEditTask.MouseEnter += (s, eventArgs) => { tsmiEditTask.ForeColor = Color.FromArgb(10, 10, 10); };
+            tsmiEditTask.MouseLeave += (s, eventArgs) => { tsmiEditTask.ForeColor = Color.FromArgb(245, 245, 245); };
+
+
+            tsmiDeleteTask.Click += (s, eventArgs) => { _DeleteTask(); };
+            tsmiDeleteTask.MouseEnter += (s, eventArgs) => { tsmiDeleteTask.ForeColor = Color.FromArgb(10, 10, 10); };
+            tsmiDeleteTask.MouseLeave += (s, eventArgs) => { tsmiDeleteTask.ForeColor = Color.FromArgb(245, 245, 245); };
+
+            tsmiDeleteAllTasks.Click += (s, eventArgs) => { clsTask.DeleteAllNodes(trvTasks, CurrentUser.UserName + _FileName); };
+            tsmiDeleteAllTasks.MouseEnter += (s, eventArgs) => { tsmiDeleteAllTasks.ForeColor = Color.FromArgb(10, 10, 10); };
+            tsmiDeleteAllTasks.MouseLeave += (s, eventArgs) => { tsmiDeleteAllTasks.ForeColor = Color.FromArgb(245, 245, 245); };
+
+        }
+
         private void frmDailyToDoTasks_Load(object sender, EventArgs e)
         {
             this.Opacity = 0.0;
+
+            _SetContextMenuItemsEvents();
 
             _AddTasks();
             ExpandAllNodes();
@@ -175,10 +204,9 @@ namespace To_Do_List_Project
         private void btnDeleteAllTasks_Click(object sender, EventArgs e)
         {
             clsTask.DeleteAllNodes(trvTasks, CurrentUser.UserName + _FileName);
-
         }
 
-        private void btnEditTask_Click(object sender, EventArgs e)
+        private void _EditTask()
         {
             if (trvTasks.Nodes.Count == 0)
             {
@@ -198,15 +226,20 @@ namespace To_Do_List_Project
             {
                 Form frmEdit;
                 if (!clsTask.IsChildNode(trvTasks.SelectedNode.Text, CurrentUser.UserName + _FileName))
-                    frmEdit = new frmEditTask(trvTasks.SelectedNode.Text, trvTasks.SelectedNode.Nodes[0].Text,this, CurrentUser);
-                                
+                    frmEdit = new frmEditTask(trvTasks.SelectedNode.Text, trvTasks.SelectedNode.Nodes[0].Text, this, CurrentUser);
+
                 else
-                    frmEdit = new frmEditTask(trvTasks.SelectedNode.Parent.Text, trvTasks.SelectedNode.Text,this,CurrentUser);
-               
+                    frmEdit = new frmEditTask(trvTasks.SelectedNode.Parent.Text, trvTasks.SelectedNode.Text, this, CurrentUser);
+
                 frmEdit.Show();
                 this.Hide();
 
             }
+        }
+
+        private void btnEditTask_Click(object sender, EventArgs e)
+        {
+            _EditTask();
         }
 
         internal void ChangeNodesColorByMode(object sender,string Mode)
@@ -329,5 +362,6 @@ namespace To_Do_List_Project
         {
             this.Location = new Point((Screen.PrimaryScreen.WorkingArea.Width - this.Width) / 2, (Screen.PrimaryScreen.WorkingArea.Height - this.Height) / 2);
         }
+
     }  
     }

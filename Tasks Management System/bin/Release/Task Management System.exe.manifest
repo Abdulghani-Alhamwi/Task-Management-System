@@ -55,14 +55,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Task Management System.exe" size="243648">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Task Management System.exe" size="246208">
       <assemblyIdentity name="Task Management System" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>XekcFhiK9oXlavc67AtFedQF69PCFPPwqzwH/58Kgz4=</dsig:DigestValue>
+        <dsig:DigestValue>BpTRvyYUWVhUXBFaTcKEFPOdXlrdM6R0HNlAS68nzBY=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
