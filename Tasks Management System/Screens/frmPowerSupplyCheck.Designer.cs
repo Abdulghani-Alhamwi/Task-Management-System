@@ -33,6 +33,9 @@
             this.btnStartCheck = new System.Windows.Forms.Button();
             this.btnStopCheck = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.lblBatteryLevel = new System.Windows.Forms.Label();
+            this.chkHibernateBasedOnBatterLevel = new System.Windows.Forms.CheckBox();
+            this.lblTitleBatteryNotChargeQeustion = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -44,7 +47,7 @@
             this.btnBack.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnBack.Font = new System.Drawing.Font("Tahoma", 24F, System.Drawing.FontStyle.Bold);
             this.btnBack.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
-            this.btnBack.Location = new System.Drawing.Point(34, 418);
+            this.btnBack.Location = new System.Drawing.Point(63, 582);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(154, 59);
             this.btnBack.TabIndex = 10;
@@ -59,7 +62,7 @@
             this.btnStartCheck.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnStartCheck.Font = new System.Drawing.Font("Tahoma", 24F, System.Drawing.FontStyle.Bold);
             this.btnStartCheck.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
-            this.btnStartCheck.Location = new System.Drawing.Point(222, 70);
+            this.btnStartCheck.Location = new System.Drawing.Point(63, 146);
             this.btnStartCheck.Name = "btnStartCheck";
             this.btnStartCheck.Size = new System.Drawing.Size(381, 102);
             this.btnStartCheck.TabIndex = 11;
@@ -74,7 +77,7 @@
             this.btnStopCheck.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnStopCheck.Font = new System.Drawing.Font("Tahoma", 24F, System.Drawing.FontStyle.Bold);
             this.btnStopCheck.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(244)))), ((int)(((byte)(244)))));
-            this.btnStopCheck.Location = new System.Drawing.Point(222, 249);
+            this.btnStopCheck.Location = new System.Drawing.Point(504, 146);
             this.btnStopCheck.Name = "btnStopCheck";
             this.btnStopCheck.Size = new System.Drawing.Size(381, 102);
             this.btnStopCheck.TabIndex = 11;
@@ -85,30 +88,69 @@
             // panel1
             // 
             this.panel1.AutoScroll = true;
+            this.panel1.Controls.Add(this.lblTitleBatteryNotChargeQeustion);
+            this.panel1.Controls.Add(this.chkHibernateBasedOnBatterLevel);
+            this.panel1.Controls.Add(this.lblBatteryLevel);
             this.panel1.Controls.Add(this.btnStopCheck);
             this.panel1.Controls.Add(this.btnStartCheck);
             this.panel1.Controls.Add(this.btnBack);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(800, 494);
+            this.panel1.Size = new System.Drawing.Size(946, 658);
             this.panel1.TabIndex = 12;
             // 
-            // frmPowerCheck
+            // lblBatteryLevel
+            // 
+            this.lblBatteryLevel.AutoSize = true;
+            this.lblBatteryLevel.Font = new System.Drawing.Font("Tahoma", 25F);
+            this.lblBatteryLevel.ForeColor = System.Drawing.Color.WhiteSmoke;
+            this.lblBatteryLevel.Location = new System.Drawing.Point(63, 31);
+            this.lblBatteryLevel.Name = "lblBatteryLevel";
+            this.lblBatteryLevel.Size = new System.Drawing.Size(108, 41);
+            this.lblBatteryLevel.TabIndex = 12;
+            this.lblBatteryLevel.Text = "label1";
+            // 
+            // chkHibernateBasedOnBatterLevel
+            // 
+            this.chkHibernateBasedOnBatterLevel.AutoSize = true;
+            this.chkHibernateBasedOnBatterLevel.Font = new System.Drawing.Font("Tahoma", 25F);
+            this.chkHibernateBasedOnBatterLevel.ForeColor = System.Drawing.Color.WhiteSmoke;
+            this.chkHibernateBasedOnBatterLevel.Location = new System.Drawing.Point(63, 379);
+            this.chkHibernateBasedOnBatterLevel.Name = "chkHibernateBasedOnBatterLevel";
+            this.chkHibernateBasedOnBatterLevel.Size = new System.Drawing.Size(602, 45);
+            this.chkHibernateBasedOnBatterLevel.TabIndex = 13;
+            this.chkHibernateBasedOnBatterLevel.Text = "Hibernate when battery level be 20%";
+            this.chkHibernateBasedOnBatterLevel.UseVisualStyleBackColor = true;
+            this.chkHibernateBasedOnBatterLevel.CheckedChanged += new System.EventHandler(this.chkHibernateBasedOnBatterLevel_CheckedChanged);
+            // 
+            // lblTitleBatteryNotChargeQeustion
+            // 
+            this.lblTitleBatteryNotChargeQeustion.AutoSize = true;
+            this.lblTitleBatteryNotChargeQeustion.Font = new System.Drawing.Font("Tahoma", 25F);
+            this.lblTitleBatteryNotChargeQeustion.ForeColor = System.Drawing.Color.WhiteSmoke;
+            this.lblTitleBatteryNotChargeQeustion.Location = new System.Drawing.Point(63, 309);
+            this.lblTitleBatteryNotChargeQeustion.Name = "lblTitleBatteryNotChargeQeustion";
+            this.lblTitleBatteryNotChargeQeustion.Size = new System.Drawing.Size(714, 41);
+            this.lblTitleBatteryNotChargeQeustion.TabIndex = 14;
+            this.lblTitleBatteryNotChargeQeustion.Text = "Do you want when battery is not charging to :";
+            // 
+            // frmPowerSupplyCheck
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(35)))), ((int)(((byte)(35)))));
-            this.ClientSize = new System.Drawing.Size(800, 506);
+            this.ClientSize = new System.Drawing.Size(946, 705);
             this.Controls.Add(this.panel1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
-            this.Name = "frmPowerCheck";
+            this.Name = "frmPowerSupplyCheck";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Task Management System";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmPowerCheck_FormClosed);
             this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -119,5 +161,8 @@
         private System.Windows.Forms.Button btnStartCheck;
         private System.Windows.Forms.Button btnStopCheck;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Label lblBatteryLevel;
+        private System.Windows.Forms.Label lblTitleBatteryNotChargeQeustion;
+        private System.Windows.Forms.CheckBox chkHibernateBasedOnBatterLevel;
     }
 }
