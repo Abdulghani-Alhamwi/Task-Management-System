@@ -11,35 +11,31 @@ namespace To_Do_List_Project.Screens
     {
         Form _frmProgramLifeControl , _frmMainForm;
         bool _CloseProgram = true;
-        CancellationTokenSource _BatteryContinuationCheckCancelToken;
-        CancellationToken _CancelToken;
-        public frmPowerSupplyCheck(Form frmProgramLife,frmMainScreen frmMain)
+        private byte _BatteryLevelForHibernate;
+
+        public frmPowerSupplyCheck(Form frmProgramLife, frmMainScreen frmMain)
         {
             InitializeComponent();
             _frmProgramLifeControl = frmProgramLife;
             _frmMainForm = frmMain;
 
-            _BatteryContinuationCheckCancelToken = new CancellationTokenSource();
-            _CancelToken = _BatteryContinuationCheckCancelToken.Token;
-
-            Task.Run(() =>
+            System.Windows.Forms.Timer t = new System.Windows.Forms.Timer();
+            t.Tick += (s, e) =>
             {
-                while (true)
-                {
-                    PowerStatus powerStatus = SystemInformation.PowerStatus;
-                    byte BatterLevel = (byte)(powerStatus.BatteryLifePercent * 100);
+                PowerStatus powerStatus = SystemInformation.PowerStatus;
+                byte BatteryLevel = (byte)(powerStatus.BatteryLifePercent * 100);
 
-                    Task.Delay(10000);
-
-                    lblBatteryLevel.Text = $"Battery Level : {BatterLevel}%";
-                }
+                lblBatteryLevel.Text = $"Battery Level : {BatteryLevel}%";
             }
-            , _CancelToken);
+            ;
+
+            t.Interval = 50;
+            t.Start();
         }
 
         bool IsCheckActive;
 
-        void _CheckPowerLine()
+       void _CheckPowerLine()
         {
             Thread th = new Thread(() =>
             {
@@ -99,25 +95,24 @@ namespace To_Do_List_Project.Screens
         private void chkHibernateBasedOnBatterLevel_CheckedChanged(object sender, EventArgs e)
         {
             PowerStatus powerStatus;
-            byte BatterLevel;
+            byte BatteryLevel;
 
             if (chkHibernateBasedOnBatterLevel.Checked)
             {
                 _HibernateTasksTokenSource = new CancellationTokenSource();
                 _HibernateTasksCancelToken = _HibernateTasksTokenSource.Token;
 
-                Task.Run(() =>
+                Task.Run(async () =>
                 {
                     while (true)
                     {
                         powerStatus = SystemInformation.PowerStatus;
-                        BatterLevel = (byte)(powerStatus.BatteryLifePercent * 100);
 
-                        lblBatteryLevel.Text = $"Battery Level : {BatterLevel}%";
+                        await Task.Delay(3500);
 
-                        Task.Delay(10000);
+                        BatteryLevel = (byte)(powerStatus.BatteryLifePercent * 100);
 
-                        if (BatterLevel < 21 && (powerStatus.PowerLineStatus == PowerLineStatus.Offline))
+                        if ((BatteryLevel <= _BatteryLevelForHibernate) && (powerStatus.PowerLineStatus == PowerLineStatus.Offline))
                         {
                             Process.Start("shutdown.exe", "/h");
                             break;
@@ -133,18 +128,26 @@ namespace To_Do_List_Project.Screens
             }
         }
 
+        private void frmPowerSupplyCheck_Load(object sender, EventArgs e)
+        {
+            cbBatteryLevels.SelectedIndex = 0;
+        }
+
+        private void cbBatteryLevels_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _BatteryLevelForHibernate = Convert.ToByte(cbBatteryLevels.SelectedItem);
+        }
+
         private void btnBack_Click(object sender, EventArgs e)
         {
+            _HibernateTasksTokenSource?.Cancel();
+            
             _CloseProgram = false;
             IsCheckActive = false;
-            _HibernateTasksTokenSource?.Cancel();
-            _BatteryContinuationCheckCancelToken.Cancel();
 
             _frmMainForm.Show();
-            this.Hide();
-            Task.Run(() => { 
-                Task.Delay(5000);
-                this.Close(); });
+
+            this.Close();
         }
     }
 }
